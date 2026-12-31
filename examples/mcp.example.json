@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "devtools": {
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["examples/sample_mcp_server.py"],
+      "risk_level": "read",
+      "timeout": 20
+    },
+    "remote-docs": {
+      "transport": "http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_API_TOKEN}"
+      },
+      "risk_level": "read",
+      "disabled": true
+    }
+  }
+}

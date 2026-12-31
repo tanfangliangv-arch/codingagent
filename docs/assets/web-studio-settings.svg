@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" aria-label="CodingAgent Web Studio Visual Settings Wizard">
+  <defs>
+    <linearGradient id="bgS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="btnS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Browser Outer Frame -->
+  <rect x="4" y="4" width="1032" height="572" rx="12" fill="url(#bgS)" stroke="#334155" stroke-width="1.5"/>
+  <path d="M5 16 Q5 5 16 5 L1024 5 Q1035 5 1035 16 L1035 40 L5 40 Z" fill="#172033"/>
+  <line x1="5" y1="40" x2="1035" y2="40" stroke="#243047"/>
+  <circle cx="24" cy="22" r="5.5" fill="#ef4444"/>
+  <circle cx="42" cy="22" r="5.5" fill="#f59e0b"/>
+  <circle cx="60" cy="22" r="5.5" fill="#22c55e"/>
+  <rect x="290" y="10" width="460" height="24" rx="6" fill="#0b1120" stroke="#243047"/>
+  <text x="520" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#94a3b8">http://127.0.0.1:8765  —  模型与安全权限配置向导</text>
+
+  <!-- Dimmed Background Hint (App Shell behind modal) -->
+  <g opacity="0.28">
+    <rect x="5" y="41" width="1030" height="44" fill="#111827"/>
+    <rect x="5" y="85" width="210" height="490" fill="#111827"/>
+    <rect x="730" y="85" width="305" height="490" fill="#111827"/>
+    <rect x="255" y="130" width="430" height="100" rx="10" fill="#162033"/>
+    <rect x="255" y="250" width="430" height="180" rx="10" fill="#162033"/>
+  </g>
+
+  <!-- Modal Card -->
+  <rect x="190" y="64" width="660" height="486" rx="16" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Modal Header -->
+  <path d="M191 80 Q191 65 206 65 L834 65 Q849 65 849 80 L849 116 L191 116 Z" fill="#162033"/>
+  <line x1="191" y1="116" x2="849" y2="116" stroke="#243047"/>
+  <text x="216" y="96" class="sans" font-size="15.5" font-weight="700" fill="#f8fafc">⚙️ 模型与安全权限设置（无需手改 .env）</text>
+  <rect x="808" y="79" width="26" height="24" rx="6" fill="#111827" stroke="#243047"/>
+  <text x="821" y="95" text-anchor="middle" class="sans" font-size="12" fill="#94a3b8">✕</text>
+
+  <!-- Field 1: Provider Selector -->
+  <g transform="translate(216, 138)">
+    <text x="0" y="0" class="sans" font-size="12" font-weight="600" fill="#94a3b8">模型提供商（Provider — 切换自动补全默认模型与 API 地址）</text>
+    <rect x="0" y="10" width="608" height="36" rx="8" fill="#0b1120" stroke="#38bdf8" stroke-opacity="0.7"/>
+    <text x="14" y="33" class="sans" font-size="13" fill="#f8fafc">DeepSeek（性价比高，推荐编程）</text>
+    <text x="590" y="33" text-anchor="end" class="sans" font-size="12" fill="#94a3b8">▾</text>
+
+    <!-- Provider Quick Pills -->
+    <g transform="translate(0, 56)">
+      <rect x="0" y="0" width="84" height="22" rx="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8"/>
+      <text x="42" y="15" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#38bdf8">deepseek</text>
+      <rect x="92" y="0" width="70" height="22" rx="11" fill="#162033" stroke="#243047"/>
+      <text x="127" y="15" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">openai</text>
+      <rect x="170" y="0" width="64" height="22" rx="11" fill="#162033" stroke="#243047"/>
+      <text x="202" y="15" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">qwen</text>
+      <rect x="242" y="0" width="84" height="22" rx="11" fill="#162033" stroke="#243047"/>
+      <text x="284" y="15" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">anthropic</text>
+      <rect x="334" y="0" width="96" height="22" rx="11" fill="#162033" stroke="#243047"/>
+      <text x="382" y="15" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">ollama 本地</text>
+      <rect x="438" y="0" width="110" height="22" rx="11" fill="#162033" stroke="#243047"/>
+      <text x="493" y="15" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">mock 离线演示</text>
+    </g>
+  </g>
+
+  <!-- Field 2 & 3: Model & Approval Mode -->
+  <g transform="translate(216, 244)">
+    <text x="0" y="0" class="sans" font-size="12" font-weight="600" fill="#94a3b8">模型名称（Model）</text>
+    <rect x="0" y="10" width="286" height="36" rx="8" fill="#0b1120" stroke="#243047"/>
+    <text x="14" y="33" class="mono" font-size="12.5" fill="#e2e8f0">deepseek-chat</text>
+
+    <text x="306" y="0" class="sans" font-size="12" font-weight="600" fill="#94a3b8">安全审批模式</text>
+    <rect x="306" y="10" width="302" height="36" rx="8" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.55"/>
+    <text x="320" y="33" class="sans" font-size="12.5" fill="#fde68a">safe — 改代码/跑命令前弹窗确认（推荐新手）</text>
+  </g>
+
+  <!-- Field 4: Base URL -->
+  <g transform="translate(216, 316)">
+    <text x="0" y="0" class="sans" font-size="12" font-weight="600" fill="#94a3b8">API Base URL（已按所选厂商自动填充，也可改中转代理地址）</text>
+    <rect x="0" y="10" width="608" height="36" rx="8" fill="#0b1120" stroke="#243047"/>
+    <text x="14" y="33" class="mono" font-size="12.5" fill="#94a3b8">https://api.deepseek.com/v1</text>
+  </g>
+
+  <!-- Field 5: API Key -->
+  <g transform="translate(216, 388)">
+    <text x="0" y="0" class="sans" font-size="12" font-weight="600" fill="#94a3b8">API Key  <tspan fill="#4ade80" font-weight="500">（由使用者本地填写，绝不上传或回传明文）</tspan></text>
+    <rect x="0" y="10" width="608" height="36" rx="8" fill="#0b1120" stroke="#243047"/>
+    <text x="14" y="33" class="mono" font-size="12.5" fill="#64748b">&lt;YOUR_DEEPSEEK_API_KEY&gt;</text>
+  </g>
+
+  <!-- Checkboxes -->
+  <g transform="translate(216, 456)">
+    <rect x="0" y="0" width="16" height="16" rx="4" fill="#0ea5e9"/>
+    <text x="8" y="13" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#fff">✓</text>
+    <text x="26" y="13" class="sans" font-size="12.5" fill="#cbd5e1">开启 SSE 实时流式打字机输出</text>
+
+    <rect x="0" y="26" width="16" height="16" rx="4" fill="#0ea5e9"/>
+    <text x="8" y="39" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#fff">✓</text>
+    <text x="26" y="39" class="sans" font-size="12.5" fill="#cbd5e1">同时保存到当前项目本地 .env 文件（已加入 .gitignore，下次免重填）</text>
+  </g>
+
+  <!-- Modal Footer Buttons -->
+  <rect x="646" y="504" width="76" height="32" rx="8" fill="transparent" stroke="#243047"/>
+  <text x="684" y="525" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#94a3b8">取消</text>
+  <rect x="732" y="504" width="94" height="32" rx="8" fill="url(#btnS)"/>
+  <text x="779" y="525" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#fff">保存并生效</text>
+</svg>

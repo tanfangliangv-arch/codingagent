@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" aria-label="CodingAgent Web Studio Project Onboarding, File Explorer, and AST RepoMap">
+  <defs>
+    <linearGradient id="bgE" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="brandE" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="572" rx="12" fill="url(#bgE)" stroke="#334155" stroke-width="1.5"/>
+  <path d="M5 16 Q5 5 16 5 L1024 5 Q1035 5 1035 16 L1035 40 L5 40 Z" fill="#172033"/>
+  <line x1="5" y1="40" x2="1035" y2="40" stroke="#243047"/>
+  <circle cx="24" cy="22" r="5.5" fill="#ef4444"/>
+  <circle cx="42" cy="22" r="5.5" fill="#f59e0b"/>
+  <circle cx="60" cy="22" r="5.5" fill="#22c55e"/>
+  <rect x="290" y="10" width="460" height="24" rx="6" fill="#0b1120" stroke="#243047"/>
+  <text x="520" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#94a3b8">http://127.0.0.1:8765  —  新手一键项目导览 &amp; 代码骨架浏览</text>
+
+  <!-- App Topbar -->
+  <rect x="5" y="41" width="1030" height="44" fill="#111827"/>
+  <line x1="5" y1="85" x2="1035" y2="85" stroke="#243047"/>
+  <rect x="18" y="51" width="22" height="22" rx="6" fill="url(#brandE)"/>
+  <text x="29" y="67" text-anchor="middle" class="sans" font-size="12" fill="#fff">⚡</text>
+  <text x="48" y="67" class="sans" font-size="13.5" font-weight="700" fill="#f8fafc">CodingAgent Studio</text>
+  <rect x="184" y="52" width="112" height="22" rx="11" fill="#162033" stroke="#243047"/>
+  <text x="240" y="67" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">📂 CodingAgent</text>
+  <rect x="750" y="52" width="144" height="22" rx="11" fill="#162033" stroke="#4ade80" stroke-opacity="0.4"/>
+  <text x="822" y="67" text-anchor="middle" class="mono" font-size="11" fill="#4ade80">AST RepoMap Ready</text>
+
+  <!-- Left: Welcome / Quick Onboarding Guide -->
+  <rect x="5" y="86" width="540" height="489" fill="#0b1120"/>
+  <line x1="545" y1="86" x2="545" y2="575" stroke="#243047"/>
+
+  <!-- User Clicked Starter Workflow -->
+  <rect x="190" y="106" width="335" height="36" rx="12" fill="#0369a1"/>
+  <text x="206" y="128" class="sans" font-size="12.5" fill="#fff">🔍 [一键工作流] 分析当前项目架构与核心模块</text>
+
+  <!-- Tool Execution Badges -->
+  <g transform="translate(22, 156)">
+    <rect x="0" y="0" width="503" height="28" rx="7" fill="#0e1628" stroke="#243047"/>
+    <text x="12" y="18" class="mono" font-size="11.5"><tspan fill="#38bdf8" font-weight="700">⚙ list_files</tspan><tspan fill="#94a3b8"> {"max_depth": 3}</tspan></text>
+    <text x="491" y="18" text-anchor="end" class="mono" font-size="11" fill="#4ade80">✓ OK (1ms)</text>
+
+    <rect x="0" y="34" width="503" height="28" rx="7" fill="#0e1628" stroke="#243047"/>
+    <text x="12" y="52" class="mono" font-size="11.5"><tspan fill="#38bdf8" font-weight="700">⚙ get_repo_map</tspan><tspan fill="#94a3b8"> {"max_files": 40}</tspan></text>
+    <text x="491" y="52" text-anchor="end" class="mono" font-size="11" fill="#4ade80">✓ OK (8ms)</text>
+  </g>
+
+  <!-- Structured Onboarding Response -->
+  <g transform="translate(22, 232)">
+    <rect x="0" y="0" width="503" height="320" rx="12" fill="#111827" stroke="#243047"/>
+    <text x="18" y="28" class="sans" font-size="14.5" font-weight="700" fill="#f8fafc">📚 项目架构导览（新人 1 分钟看懂）</text>
+    <line x1="18" y1="38" x2="485" y2="38" stroke="#243047"/>
+
+    <text x="18" y="62" class="sans" font-size="12.5" font-weight="700" fill="#38bdf8">1. 整体分层设计</text>
+    <text x="18" y="84" class="sans" font-size="12" fill="#cbd5e1">• <tspan font-weight="700" fill="#f8fafc">web/</tspan>：浏览器可视化工作台（SSE 实时流 + 审批弹窗）</text>
+    <text x="18" y="105" class="sans" font-size="12" fill="#cbd5e1">• <tspan font-weight="700" fill="#f8fafc">core/</tspan>：ReAct 推理主循环、上下文自动压缩与防死循环</text>
+    <text x="18" y="126" class="sans" font-size="12" fill="#cbd5e1">• <tspan font-weight="700" fill="#f8fafc">providers/</tspan>：OpenAI / DeepSeek / Claude / Ollama 适配</text>
+    <text x="18" y="147" class="sans" font-size="12" fill="#cbd5e1">• <tspan font-weight="700" fill="#f8fafc">tools/ &amp; mcp/</tspan>：12 个内置工具 + MCP 外部生态桥接</text>
+
+    <text x="18" y="180" class="sans" font-size="12.5" font-weight="700" fill="#38bdf8">2. 如何启动与运行测试</text>
+    <rect x="18" y="192" width="467" height="72" rx="8" fill="#090e1a" stroke="#243047"/>
+    <text x="30" y="212" class="mono" font-size="11" fill="#64748b"># 启动可视化 Web 界面</text>
+    <text x="30" y="229" class="mono" font-size="11.5" fill="#4ade80">codingagent ui</text>
+    <text x="30" y="250" class="mono" font-size="11.5" fill="#e2e8f0">PYTHONPATH=src python3 -m unittest discover -s tests -v</text>
+
+    <rect x="404" y="199" width="70" height="20" rx="5" fill="#162033" stroke="#243047"/>
+    <text x="439" y="213" text-anchor="middle" class="sans" font-size="10.5" fill="#94a3b8">复制代码</text>
+
+    <text x="18" y="294" class="mono" font-size="11" fill="#64748b">步数 2 · 工具 2 · Tokens 920 · 点击右侧文件可直接预览源码</text>
+  </g>
+
+  <!-- Right: File Explorer + AST RepoMap Split -->
+  <rect x="546" y="86" width="489" height="489" fill="#111827"/>
+  <!-- Tab Bar -->
+  <text x="626" y="112" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#38bdf8">📂 文件与骨架</text>
+  <line x1="572" y1="124" x2="680" y2="124" stroke="#38bdf8" stroke-width="2"/>
+  <text x="790" y="112" text-anchor="middle" class="sans" font-size="12" fill="#94a3b8">📝 变更</text>
+  <text x="945" y="112" text-anchor="middle" class="sans" font-size="12" fill="#94a3b8">🔌 MCP</text>
+  <line x1="546" y1="125" x2="1035" y2="125" stroke="#243047"/>
+
+  <!-- Toolbar -->
+  <text x="562" y="148" class="mono" font-size="12" fill="#38bdf8">./src/codingagent</text>
+  <rect x="886" y="133" width="96" height="22" rx="6" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="934" y="148" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#38bdf8">🗺️ AST 骨架</text>
+  <rect x="990" y="133" width="28" height="22" rx="6" fill="#162033" stroke="#243047"/>
+  <text x="1004" y="148" text-anchor="middle" class="sans" font-size="11" fill="#94a3b8">↻</text>
+  <line x1="546" y1="162" x2="1035" y2="162" stroke="#243047"/>
+
+  <!-- Top Half: File Explorer Tree -->
+  <g transform="translate(562, 184)">
+    <text x="0" y="0" class="mono" font-size="12" fill="#94a3b8">📁 cli/</text>
+    <text x="0" y="22" class="mono" font-size="12" fill="#94a3b8">📁 core/</text>
+    <rect x="-8" y="30" width="466" height="24" rx="6" fill="#162033" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="0" y="46" class="mono" font-size="12" font-weight="700" fill="#f8fafc">📁 mcp/   <tspan fill="#38bdf8" font-weight="400" font-size="11">← 点击目录展开或点文件看源码</tspan></text>
+    <text x="0" y="70" class="mono" font-size="12" fill="#94a3b8">📁 providers/</text>
+    <text x="0" y="92" class="mono" font-size="12" fill="#94a3b8">📁 tools/</text>
+    <text x="0" y="114" class="mono" font-size="12" fill="#94a3b8">📁 web/</text>
+    <text x="0" y="136" class="mono" font-size="12" fill="#cbd5e1">📄 config.py</text>
+    <text x="450" y="136" text-anchor="end" class="mono" font-size="11" fill="#64748b">6.2 KB</text>
+  </g>
+
+  <!-- Bottom Half: Instant AST RepoMap Viewer -->
+  <line x1="546" y1="336" x2="1035" y2="336" stroke="#243047"/>
+  <rect x="546" y="337" width="489" height="28" fill="#162033"/>
+  <text x="562" y="355" class="mono" font-size="11.5" font-weight="700" fill="#38bdf8">🗺️ AST RepoMap（本地 0 Token 骨架索引）</text>
+  <rect x="558" y="374" width="464" height="188" rx="8" fill="#090e1a" stroke="#243047"/>
+  <g transform="translate(572, 396)">
+    <text x="0" y="0" class="mono" font-size="11.5" font-weight="700" fill="#38bdf8">## src/codingagent/mcp/client.py</text>
+    <text x="0" y="20" class="mono" font-size="11"><tspan fill="#c084fc">  class </tspan><tspan fill="#e2e8f0">BaseMCPClient</tspan><tspan fill="#64748b"> (L68)</tspan></text>
+    <text x="0" y="38" class="mono" font-size="11"><tspan fill="#64748b">    def </tspan><tspan fill="#4ade80">connect</tspan><tspan fill="#64748b">() · </tspan><tspan fill="#4ade80">list_tools</tspan><tspan fill="#64748b">() · </tspan><tspan fill="#4ade80">call_tool</tspan><tspan fill="#64748b">(name, args)</tspan></text>
+    <text x="0" y="56" class="mono" font-size="11"><tspan fill="#c084fc">  class </tspan><tspan fill="#e2e8f0">StdioMCPClient</tspan><tspan fill="#64748b"> (L148)  ·  </tspan><tspan fill="#e2e8f0">HttpMCPClient</tspan><tspan fill="#64748b"> (L290)</tspan></text>
+
+    <text x="0" y="86" class="mono" font-size="11.5" font-weight="700" fill="#38bdf8">## src/codingagent/web/session_manager.py</text>
+    <text x="0" y="106" class="mono" font-size="11"><tspan fill="#c084fc">  class </tspan><tspan fill="#e2e8f0">ApprovalGate</tspan><tspan fill="#64748b"> (L35)  ·  </tspan><tspan fill="#e2e8f0">WebSessionManager</tspan><tspan fill="#64748b"> (L104)</tspan></text>
+    <text x="0" y="124" class="mono" font-size="11"><tspan fill="#64748b">    def </tspan><tspan fill="#4ade80">start_turn_stream</tspan><tspan fill="#64748b">(prompt, workflow) (L302)</tspan></text>
+    <text x="0" y="142" class="mono" font-size="11"><tspan fill="#64748b">    def </tspan><tspan fill="#4ade80">undo_last_edit</tspan><tspan fill="#64748b">() (L286)</tspan></text>
+  </g>
+</svg>

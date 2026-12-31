@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodingAgent Studio — 可视化 AI 研发助手</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-logo">⚡</span>
+          <span class="brand-name">CodingAgent Studio</span>
+        </div>
+        <span class="pill pill-ws" id="workspaceBadge" title="当前工作区">📂 加载中...</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="pill pill-model" id="modelBadge">provider / model</span>
+        <span class="pill pill-mode" id="modeBadge">safe</span>
+        <button class="btn btn-ghost" id="toggleRightBtn" title="显示/隐藏右侧工作台">🧩 工作台</button>
+        <button class="btn btn-primary" id="openSettingsBtn">⚙️ 模型与权限设置</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Workspace -->
+    <div class="workspace-grid" id="workspaceGrid">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <button class="btn btn-new-chat" id="newSessionBtn">✨ 新建对话</button>
+
+        <div class="sidebar-section">
+          <div class="section-title">一键研发工作流（新手推荐）</div>
+          <div class="workflow-list">
+            <button class="workflow-btn" data-workflow="explain">
+              <span class="wf-icon">🔍</span>
+              <div>
+                <div class="wf-name">项目架构导览</div>
+                <div class="wf-desc">快速看懂目录与核心模块</div>
+              </div>
+            </button>
+            <button class="workflow-btn" data-workflow="review">
+              <span class="wf-icon">🛡️</span>
+              <div>
+                <div class="wf-name">一键 Code Review</div>
+                <div class="wf-desc">检查当前 Git 改动风险与 Bug</div>
+              </div>
+            </button>
+            <button class="workflow-btn" data-workflow="commit">
+              <span class="wf-icon">✍️</span>
+              <div>
+                <div class="wf-name">生成规范 Commit</div>
+                <div class="wf-desc">按暂存改动起草提交信息</div>
+              </div>
+            </button>
+            <button class="workflow-btn" data-template="帮我分析当前项目中最核心的文件，并指出可以优化或补充单元测试的地方。">
+              <span class="wf-icon">🧪</span>
+              <div>
+                <div class="wf-name">质量诊断与测试</div>
+                <div class="wf-desc">找出薄弱点并规划单测</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section sidebar-sessions">
+          <div class="section-title">历史会话</div>
+          <div class="session-list" id="sessionList"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="stat-row"><span>Token 消耗</span><strong id="statTokens">0</strong></div>
+          <div class="stat-row"><span>已注册工具</span><strong id="statTools">0</strong></div>
+          <div class="stat-row"><span>已改文件</span><strong id="statEdits">0</strong></div>
+        </div>
+      </aside>
+
+      <!-- Center Chat Stage -->
+      <main class="chat-stage">
+        <div class="notice-banner hidden" id="fallbackBanner">
+          <span id="fallbackText"></span>
+          <button class="btn btn-sm btn-primary" id="bannerConfigBtn">立即配置 API Key</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <!-- Welcome screen rendered dynamically when empty -->
+        </div>
+
+        <!-- Composer -->
+        <div class="composer-wrap">
+          <div class="composer-status hidden" id="composerStatus">
+            <span class="spinner"></span>
+            <span id="statusLabel">CodingAgent 正在思考并调用工具...</span>
+          </div>
+          <div class="composer-box">
+            <textarea
+              id="promptInput"
+              rows="2"
+              placeholder="用自然语言告诉我你想做什么（例如：帮我解释 src/ 下的代码，或修复某个 Bug）... Enter 发送 / Shift+Enter 换行"
+            ></textarea>
+            <button class="btn btn-send" id="sendBtn">发送 ↵</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Inspector Workbench -->
+      <aside class="inspector" id="inspectorPane">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="files">📂 文件与骨架</button>
+          <button class="tab-btn" data-tab="diff">
+            📝 变更 <span class="badge hidden" id="diffBadge">0</span>
+          </button>
+          <button class="tab-btn" data-tab="mcp">🔌 MCP</button>
+        </div>
+
+        <!-- Tab 1: Files & RepoMap -->
+        <div class="tab-panel active" id="tab-files">
+          <div class="panel-toolbar">
+            <div class="breadcrumb" id="fileBreadcrumb">.</div>
+            <div class="toolbar-actions">
+              <button class="btn btn-xs btn-ghost" id="toggleMapBtn">🗺️ AST 骨架</button>
+              <button class="btn btn-xs btn-ghost" id="refreshFilesBtn">↻</button>
+            </div>
+          </div>
+          <div class="file-explorer" id="fileList"></div>
+          <div class="code-viewer hidden" id="codeViewer">
+            <div class="code-viewer-header">
+              <span id="codeViewerTitle">file</span>
+              <button class="btn btn-xs btn-ghost" id="closeCodeBtn">✕ 返回列表</button>
+            </div>
+            <pre class="code-viewer-body" id="codeViewerBody"></pre>
+          </div>
+        </div>
+
+        <!-- Tab 2: Diff & Undo -->
+        <div class="tab-panel" id="tab-diff">
+          <div class="panel-toolbar">
+            <span class="toolbar-label">本会话文件改动对比</span>
+            <button class="btn btn-xs btn-danger" id="undoBtn">↩️ 一键撤销 (Undo)</button>
+          </div>
+          <div class="diff-viewer" id="diffViewer">
+            <div class="empty-hint">暂无文件修改记录。Agent 修改代码后会在此处显示红绿高亮 Diff，支持一键安全回滚。</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: MCP & Tools -->
+        <div class="tab-panel" id="tab-mcp">
+          <div class="panel-toolbar">
+            <span class="toolbar-label">MCP 外部工具接入状态</span>
+            <button class="btn btn-xs btn-ghost" id="refreshMcpBtn">↻ 刷新</button>
+          </div>
+          <div class="mcp-panel-body" id="mcpPanelBody"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ 模型与安全权限设置</h3>
+        <button class="btn btn-xs btn-ghost" id="closeSettingsBtn">✕</button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <div class="form-group">
+          <label for="cfgProvider">模型提供商（Provider）</label>
+          <select id="cfgProvider">
+            <option value="mock">离线演示模式（Mock — 无需 API Key）</option>
+            <option value="deepseek">DeepSeek（性价比高，推荐编程）</option>
+            <option value="openai">OpenAI (GPT-4o)</option>
+            <option value="qwen">通义千问 (Qwen / DashScope)</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="ollama">Ollama（本地离线部署）</option>
+            <option value="openrouter">OpenRouter（多模型聚合）</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cfgModel">模型名称（Model）</label>
+            <input id="cfgModel" type="text" placeholder="例如 deepseek-chat" />
+          </div>
+          <div class="form-group">
+            <label for="cfgMode">安全审批模式</label>
+            <select id="cfgMode">
+              <option value="safe">safe — 改文件/跑命令前弹窗确认（推荐新手）</option>
+              <option value="auto">auto — 自动改工作区代码，高危命令确认</option>
+              <option value="readonly">readonly — 只读审查模式（禁止改动）</option>
+              <option value="yolo">yolo — 全自动执行（适合容器/测试）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cfgBaseUrl">API Base URL（选模型后自动填充，可自定义代理地址）</label>
+          <input id="cfgBaseUrl" type="text" placeholder="https://api.deepseek.com/v1" />
+        </div>
+
+        <div class="form-group">
+          <label for="cfgApiKey">
+            API Key
+            <span class="key-status" id="keyStatusHint"></span>
+          </label>
+          <input id="cfgApiKey" type="password" autocomplete="off" placeholder="留空则保留现有配置；输入新 Key 立即生效" />
+        </div>
+
+        <div class="form-checks">
+          <label class="checkbox-label">
+            <input type="checkbox" id="cfgStream" checked />
+            开启 SSE 实时流式打字机输出
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="cfgSaveEnv" />
+            同时保存到本地 <code>.env</code> 文件（已加入 .gitignore，不会泄露）
+          </label>
+        </div>
+
+        <div class="form-error hidden" id="settingsError"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelSettingsBtn">取消</button>
+          <button type="submit" class="btn btn-primary">保存并生效</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Human-in-the-Loop Approval Modal -->
+  <div class="modal-backdrop hidden" id="approvalModal">
+    <div class="modal-card modal-approval">
+      <div class="modal-header">
+        <h3>⚠️ 安全审批确认（Human-in-the-Loop）</h3>
+      </div>
+      <div class="modal-body">
+        <p class="approval-intro">CodingAgent 请求执行以下敏感操作，请确认是否放行：</p>
+        <div class="approval-tool-name" id="approvalToolName"></div>
+        <pre class="approval-summary" id="approvalSummary"></pre>
+        <div class="approval-risk hidden" id="approvalRisk"></div>
+        <div class="modal-footer">
+          <button class="btn btn-danger" id="rejectApprovalBtn">❌ 拒绝执行</button>
+          <button class="btn btn-success" id="acceptApprovalBtn">✅ 允许执行</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

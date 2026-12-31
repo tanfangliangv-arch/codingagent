@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-label="CodingAgent Web Studio Diff, Undo, Code Review, and MCP Panel">
+  <defs>
+    <linearGradient id="bgD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="brandD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="1032" height="552" rx="12" fill="url(#bgD)" stroke="#334155" stroke-width="1.5"/>
+  <path d="M5 16 Q5 5 16 5 L1024 5 Q1035 5 1035 16 L1035 40 L5 40 Z" fill="#172033"/>
+  <line x1="5" y1="40" x2="1035" y2="40" stroke="#243047"/>
+  <circle cx="24" cy="22" r="5.5" fill="#ef4444"/>
+  <circle cx="42" cy="22" r="5.5" fill="#f59e0b"/>
+  <circle cx="60" cy="22" r="5.5" fill="#22c55e"/>
+  <rect x="290" y="10" width="460" height="24" rx="6" fill="#0b1120" stroke="#243047"/>
+  <text x="520" y="26" text-anchor="middle" class="mono" font-size="11.5" fill="#94a3b8">http://127.0.0.1:8765  —  一键 Code Review、Diff 撤销与 MCP 工具监控</text>
+
+  <!-- App Topbar -->
+  <rect x="5" y="41" width="1030" height="44" fill="#111827"/>
+  <line x1="5" y1="85" x2="1035" y2="85" stroke="#243047"/>
+  <rect x="18" y="51" width="22" height="22" rx="6" fill="url(#brandD)"/>
+  <text x="29" y="67" text-anchor="middle" class="sans" font-size="12" fill="#fff">⚡</text>
+  <text x="48" y="67" class="sans" font-size="13.5" font-weight="700" fill="#f8fafc">CodingAgent Studio</text>
+  <rect x="744" y="52" width="132" height="22" rx="11" fill="#162033" stroke="#4ade80" stroke-opacity="0.45"/>
+  <text x="810" y="67" text-anchor="middle" class="mono" font-size="11" fill="#4ade80">MCP: 1 Connected</text>
+  <rect x="886" y="52" width="134" height="22" rx="11" fill="#162033" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="953" y="67" text-anchor="middle" class="mono" font-size="11" fill="#fbbf24">Trace Logging: ON</text>
+
+  <!-- Left Half: Automated Code Review & MCP Tool Call Result -->
+  <rect x="5" y="86" width="540" height="469" fill="#0b1120"/>
+  <line x1="545" y1="86" x2="545" y2="555" stroke="#243047"/>
+
+  <rect x="200" y="106" width="325" height="36" rx="12" fill="#0369a1"/>
+  <text x="216" y="128" class="sans" font-size="12.5" fill="#fff">🛡️ [一键工作流] 对当前 Git 改动执行 Code Review</text>
+
+  <g transform="translate(22, 156)">
+    <rect x="0" y="0" width="503" height="28" rx="7" fill="#0e1628" stroke="#243047"/>
+    <text x="12" y="18" class="mono" font-size="11.5"><tspan fill="#38bdf8" font-weight="700">⚙ git_diff</tspan><tspan fill="#94a3b8"> {"staged": false}</tspan></text>
+    <text x="491" y="18" text-anchor="end" class="mono" font-size="11" fill="#4ade80">✓ OK (14ms)</text>
+
+    <rect x="0" y="34" width="503" height="28" rx="7" fill="#0e1628" stroke="#243047"/>
+    <text x="12" y="52" class="mono" font-size="11.5"><tspan fill="#c084fc" font-weight="700">⚙ mcp__devtools__word_stats</tspan><tspan fill="#94a3b8"> {"text": "..."}</tspan></text>
+    <text x="491" y="52" text-anchor="end" class="mono" font-size="11" fill="#4ade80">✓ OK (4ms)</text>
+  </g>
+
+  <g transform="translate(22, 232)">
+    <rect x="0" y="0" width="503" height="304" rx="12" fill="#111827" stroke="#243047"/>
+    <text x="18" y="28" class="sans" font-size="14" font-weight="700" fill="#f8fafc">🛡️ Code Review 审查报告</text>
+    <line x1="18" y1="38" x2="485" y2="38" stroke="#243047"/>
+
+    <rect x="18" y="50" width="467" height="58" rx="8" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.35"/>
+    <text x="30" y="72" class="sans" font-size="12.5" font-weight="700" fill="#4ade80">✅ 结论：Approve with minor suggestions</text>
+    <text x="30" y="93" class="sans" font-size="11.5" fill="#cbd5e1">超时边界与路径隔离均处理完善，未发现注入或越界风险。</text>
+
+    <text x="18" y="132" class="sans" font-size="12.5" font-weight="700" fill="#fbbf24">⚠️ 改进建议</text>
+    <text x="18" y="154" class="sans" font-size="12" fill="#cbd5e1">• <tspan class="mono" fill="#7dd3fc">src/codingagent/tools/shell.py:48</tspan> 建议限制 timeout 上限为 300s。</text>
+    <text x="18" y="175" class="sans" font-size="12" fill="#cbd5e1">• <tspan class="mono" fill="#7dd3fc">src/codingagent/mcp/client.py:278</tspan> 退出时显式关闭子进程管道。</text>
+
+    <text x="18" y="208" class="sans" font-size="12.5" font-weight="700" fill="#38bdf8">✍️ 推荐 Commit Message</text>
+    <rect x="18" y="220" width="467" height="46" rx="7" fill="#090e1a" stroke="#243047"/>
+    <text x="30" y="240" class="mono" font-size="11.5" fill="#e2e8f0">feat(web): add visual Web Studio with SSE &amp; approval modal</text>
+    <text x="30" y="256" class="mono" font-size="10.5" fill="#94a3b8">- Support zero-dependency browser UI, file explorer, diff &amp; undo</text>
+    <text x="18" y="288" class="mono" font-size="11" fill="#64748b">步数 2 · 工具 2（含 1 个 MCP 外部工具）· Tokens 1,240</text>
+  </g>
+
+  <!-- Right Half: MCP Status Panel + Diff/Undo Toast -->
+  <rect x="546" y="86" width="489" height="469" fill="#111827"/>
+  <text x="626" y="112" text-anchor="middle" class="sans" font-size="12" fill="#94a3b8">📂 文件与骨架</text>
+  <text x="790" y="112" text-anchor="middle" class="sans" font-size="12" fill="#94a3b8">📝 变更 (2)</text>
+  <text x="945" y="112" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#38bdf8">🔌 MCP</text>
+  <line x1="896" y1="124" x2="994" y2="124" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="546" y1="125" x2="1035" y2="125" stroke="#243047"/>
+
+  <!-- MCP Server Cards -->
+  <g transform="translate(562, 144)">
+    <text x="0" y="0" class="sans" font-size="12" font-weight="700" fill="#94a3b8">已配置的 MCP Server（.codingagent/mcp.json）</text>
+
+    <rect x="0" y="14" width="457" height="92" rx="10" fill="#162033" stroke="#4ade80" stroke-opacity="0.4"/>
+    <text x="14" y="38" class="mono" font-size="12.5" font-weight="700" fill="#f8fafc">devtools <tspan fill="#94a3b8" font-weight="400" font-size="11.5">[stdio 本地进程]</tspan></text>
+    <rect x="358" y="22" width="84" height="22" rx="11" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="400" y="37" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#4ade80">CONNECTED</text>
+    <rect x="14" y="54" width="186" height="24" rx="6" fill="#38bdf8" fill-opacity="0.14"/>
+    <text x="24" y="70" class="mono" font-size="11" fill="#38bdf8">mcp__devtools__word_stats</text>
+    <rect x="208" y="54" width="194" height="24" rx="6" fill="#38bdf8" fill-opacity="0.14"/>
+    <text x="218" y="70" class="mono" font-size="11" fill="#38bdf8">mcp__devtools__json_format</text>
+
+    <rect x="0" y="118" width="457" height="62" rx="10" fill="#162033" stroke="#243047"/>
+    <text x="14" y="142" class="mono" font-size="12.5" font-weight="700" fill="#e2e8f0">remote-docs <tspan fill="#94a3b8" font-weight="400" font-size="11.5">[http / sse 远程网关]</tspan></text>
+    <rect x="368" y="126" width="74" height="22" rx="11" fill="#334155"/>
+    <text x="405" y="141" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">DISABLED</text>
+    <text x="14" y="166" class="sans" font-size="11.5" fill="#64748b">可在 mcp.json 中启用并配置 Bearer ${MCP_API_TOKEN}</text>
+
+    <!-- Diff + Undo Preview Card -->
+    <text x="0" y="212" class="sans" font-size="12" font-weight="700" fill="#94a3b8">最近文件变更与一键回滚</text>
+    <rect x="0" y="224" width="457" height="114" rx="10" fill="#090e1a" stroke="#243047"/>
+    <text x="14" y="246" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">src/codingagent/tools/shell.py</text>
+    <rect x="328" y="232" width="116" height="22" rx="6" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-opacity="0.45"/>
+    <text x="386" y="247" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#fca5a5">↩️ 一键撤销 (Undo)</text>
+    <rect x="10" y="262" width="437" height="20" rx="3" fill="#ef4444" fill-opacity="0.16"/>
+    <text x="16" y="276" class="mono" font-size="11" fill="#fca5a5">- effective_timeout = self.default_timeout</text>
+    <rect x="10" y="286" width="437" height="20" rx="3" fill="#22c55e" fill-opacity="0.16"/>
+    <text x="16" y="300" class="mono" font-size="11" fill="#86efac">+ effective_timeout = max(5, min(timeout or self.default_timeout, 300))</text>
+    <text x="14" y="328" class="mono" font-size="10.5" fill="#64748b">Trace 日志：.codingagent/traces/a9f3c210e4.jsonl</text>
+
+    <!-- Toast Notification -->
+    <rect x="196" y="354" width="260" height="34" rx="9" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="326" y="376" text-anchor="middle" class="sans" font-size="12" fill="#f8fafc">✓ 已恢复原文件: tools/shell.py</text>
+  </g>
+</svg>
